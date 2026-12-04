@@ -39,15 +39,15 @@
     "prepare": "git config core.hooksPath >/dev/null || simple-git-hooks"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
-    "@biomejs/biome": "2.6.6",
-    "@playwright/test": "1.65.0",
-    "@types/node": "26.6.6",
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.9",
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.11",
     "simple-git-hooks": "2.14.0",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
-    "vite": "8.3.7",
-    "vitest": "5.1.0",
+    "vite": "8.4.0",
+    "vitest": "5.1.2",
     "wgpu-matrix": "3.4.2"
   }
 }
