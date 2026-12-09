@@ -29,7 +29,7 @@ const CHANGES: ReadonlyArray<{
   value: string;
   expected: Partial<Settings>;
 }> = [
-  { param: 'p', value: 'sphere', expected: { presetId: 'sphere' } },
+  { param: 'p', value: 'sphere', expected: { presetId: 'sphere', bodyLengthMm: 100 } },
   { param: 'p', value: 'none', expected: { presetId: 'none' } },
   { param: 't', value: 'XL', expected: { tier: 'XL' } },
   { param: 't', value: 'auto', expected: { tier: 'auto' } },
@@ -176,6 +176,11 @@ describe('share link', () => {
     expect(warn).toHaveBeenCalledWith(
       'Ignoring hash parameter "up" because flow and up axes must differ.',
     );
+  });
+
+  it("sizes a preset without a length at the preset's own length", () => {
+    expect(decodeShareLink('#/?p=sphere&v=20').settings.bodyLengthMm).toBe(100);
+    expect(decodeShareLink('#/?p=sphere&len=250').settings.bodyLengthMm).toBe(250);
   });
 
   it('falls back for a length that cannot describe a body', () => {

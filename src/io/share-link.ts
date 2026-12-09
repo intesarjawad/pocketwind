@@ -1,4 +1,4 @@
-import { clampSpeedMps, DEFAULT_SETTINGS } from '../app/params';
+import { clampSpeedMps, DEFAULT_SETTINGS, PRESETS } from '../app/params';
 import type {
   Axis,
   FlowSign,
@@ -195,15 +195,20 @@ export function decodeShareLink(hash: string): DecodedShareLink {
   }
 
   const preset = params.get('p');
+  const presetId = preset === null || preset === '' ? DEFAULT_SETTINGS.presetId : preset;
+  // A link without a length opens the preset at the size the Preset list gives it.
+  const presetLengthMm =
+    PRESETS.find((candidate) => candidate.id === presetId)?.bodyLengthMm ??
+    DEFAULT_SETTINGS.bodyLengthMm;
   const flowAxis = optionParam(params, 'ax', DEFAULT_SETTINGS.flowAxis, isAxis);
   const settings: Settings = {
-    presetId: preset === null || preset === '' ? DEFAULT_SETTINGS.presetId : preset,
+    presetId,
     tier: optionParam(params, 't', DEFAULT_SETTINGS.tier, isTierChoice),
     storage: optionParam(params, 'st', DEFAULT_SETTINGS.storage, isStorageChoice),
     operator: optionParam(params, 'op', DEFAULT_SETTINGS.operator, isOperator),
     walls: optionParam(params, 'w', DEFAULT_SETTINGS.walls, isWalls),
     speedMps: clampSpeedMps(numberParam(params, 'v', DEFAULT_SETTINGS.speedMps)),
-    bodyLengthMm: positiveParam(params, 'len', DEFAULT_SETTINGS.bodyLengthMm),
+    bodyLengthMm: positiveParam(params, 'len', presetLengthMm),
     flowAxis,
     flowSign: flowSignParam(params),
     upAxis: upAxisParam(params, flowAxis),
